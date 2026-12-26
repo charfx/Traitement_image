@@ -2,3 +2,5 @@ opencv-python
 imutils
 matplotlib
 joblib
+torch 
+scikit-learn

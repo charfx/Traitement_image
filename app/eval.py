@@ -5,6 +5,7 @@ import os
 import cv2
 
 from app.feux import detecter_feux, dessiner_feux
+from app.feux_cnn import detecter_feux_cnn
 from app.passage_v2 import detecter_passages, dessiner_passages
 from app.pretraitement import pretraiter
 
@@ -74,7 +75,7 @@ if __name__ == "__main__":
         vrais_passages = [o for o in objets if o[0] == "passage"]
 
         image, hsv = pretraiter(chemin)
-        feux = detecter_feux(hsv)
+        feux = detecter_feux_cnn(image, hsv)
         zones = detecter_passages(hsv)
 
         boites_feux = [("feu " + c, (x, y, x + l, y + h)) for c, x, y, l, h in feux]
