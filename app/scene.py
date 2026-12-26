@@ -2,8 +2,9 @@ import sys
 
 import cv2
 
-from app.feux import detecter_feux, dessiner_feux
-from app.passage import detecter_passages, dessiner_passages
+from app.feux import dessiner_feux
+from app.feux_cnn import detecter_feux_cnn
+from app.passage_v2 import detecter_passages, dessiner_passages
 from app.pretraitement import pretraiter
 
 
@@ -33,7 +34,7 @@ def decrire(feux, zones):
 def analyser(chemin):
     """Une photo en entree, la photo annotee et sa description en sortie."""
     image, hsv = pretraiter(chemin)      # une seule fois pour les deux detecteurs
-    feux = detecter_feux(hsv)
+    feux = detecter_feux_cnn(image, hsv)
     zones = detecter_passages(hsv)
     dessiner_passages(image, zones)
     dessiner_feux(image, feux)
